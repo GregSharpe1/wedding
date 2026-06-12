@@ -12,5 +12,7 @@ infra/.wrangler/
 .envrc
 .playwright-mcp/*
 *.png
+!public/images/greg.png
+!public/images/lucy.png
 
 invites/prod.json

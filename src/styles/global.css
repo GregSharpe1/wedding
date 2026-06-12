@@ -235,6 +235,23 @@ h1 span:last-child {
   text-align: center;
 }
 
+#welcome > .welcome-gallery {
+  max-width: 1152px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 3rem;
+}
+
+.welcome-gallery img {
+  display: block;
+  width: min(100%, 19rem);
+  aspect-ratio: 4 / 5;
+  flex: 1 1 0;
+  object-fit: cover;
+}
+
 .eyebrow,
 .label {
   color: var(--red);
@@ -971,6 +988,14 @@ h4 {
 
   .hotel-photo img {
     height: 220px;
+  }
+
+  #welcome > .welcome-gallery {
+    flex-wrap: wrap;
+  }
+
+  .welcome-gallery img {
+    flex-basis: 14rem;
   }
 }
 
