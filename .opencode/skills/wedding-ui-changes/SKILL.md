@@ -46,7 +46,7 @@ Include:
 - Changed files
 - Brief UI summary
 - Build status when a build was run
-- Deploy status when a deploy was requested
+- Deploy to staging each time this skill is called
 - Any manual checks worth doing for responsive layout, animation, typography, spacing, or music playback behavior
 
 ## Guardrails
