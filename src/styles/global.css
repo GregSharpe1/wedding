@@ -307,9 +307,45 @@ h2,
 }
 
 #location,
-#food {
+#food,
+#faqs {
   padding-top: 6rem;
   padding-bottom: 6rem;
+}
+
+#faqs {
+  background: var(--muted);
+}
+
+#faqs > .section-heading,
+#faqs > .faq-list {
+  max-width: 768px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.faq-list {
+  margin-top: 4rem;
+}
+
+.faq-card {
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.faq-card h3 {
+  margin-top: 1rem;
+}
+
+.faq-card p:last-child {
+  margin-top: 1.5rem;
+  color: rgba(17, 17, 17, 0.75);
+  font-size: 1.125rem;
+  line-height: 1.625;
 }
 
 .section-heading {
@@ -1024,7 +1060,8 @@ h4 {
 
   .info-card,
   .hotel-card,
-  .food-card {
+  .food-card,
+  .faq-card {
     padding: 2rem 1.5rem;
   }
 }
