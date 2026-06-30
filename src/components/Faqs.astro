@@ -1,3 +1,68 @@
+---
+const faqs = [
+  {
+    category: 'Children',
+    question: 'Can I bring my kids?',
+    answer: 'We love your children, but we hope you can join us for an evening of adults-only festivities.',
+  },
+  {
+    category: 'Arrival',
+    question: 'What happens if I’m late?',
+    answer: 'You’ll probably have to sneak in quietly and pretend nothing happened. We won’t judge... much.',
+  },
+  {
+    category: 'Food',
+    question: 'Will there be food?',
+    answer: 'Is cake a wedding requirement? Then yes, there will definitely be food. Come hungry.',
+  },
+  {
+    category: 'Dietary needs',
+    question: 'What if I have dietary restrictions?',
+    answer: 'Let us know when you RSVP and we’ll do our best to keep everyone happy, healthy, and well-fed.',
+  },
+  {
+    category: 'Dress code',
+    question: "What's the dress code?",
+    answer: 'Our dress code is relaxed and fun - think casual party vibes! Sparkles are welcome at our disco!',
+  },
+  {
+    category: 'Dancing',
+    question: 'Will there be dancing?',
+    answer: 'We certainly hope so. Whether you’re a professional dancer or just enthusiastic, the dance floor is open to all.',
+  },
+  {
+    category: 'Music',
+    question: 'Can I request a song?',
+    answer: 'Of course! Just know that playing it and dancing to it are two very different commitments.',
+  },
+  {
+    category: 'Tissues',
+    question: 'What should I do if I know I’ll cry?',
+    answer: 'Embrace it. We’ll have tissues. Waterproof mascara is also a strong recommendation.',
+  },
+  {
+    category: 'Applause',
+    question: 'What should I do if I know I won’t cry?',
+    answer: 'No pressure. We still expect enthusiastic applause.',
+  },
+  {
+    category: 'Guests',
+    question: 'What if I don’t know many people?',
+    answer: 'By the end of the night you’ll either have new friends or at least know who dominates at the dance floor.',
+  },
+  {
+    category: 'RSVP',
+    question: 'What if I can’t make it?',
+    answer: 'We’ll miss you! Please let us know as soon as possible so we can adjust plans.',
+  },
+  {
+    category: 'Final instructions',
+    question: 'Any final instructions?',
+    answer: 'Eat, drink, laugh, dance, and help us make some unforgettable memories. That’s your only job. ❤️',
+  },
+];
+---
+
 <section class="section" id="faqs">
   <div class="section-heading">
     <p class="eyebrow">Need to Know</p>
@@ -5,19 +70,12 @@
   </div>
 
   <div class="faq-list">
-    <article class="faq-card">
-      <p class="label">Children</p>
-      <h3>Can I bring my kids?</h3>
-      <p>
-        We love your children, but we hope you can join us for an evening of adults-only festivities.
-      </p>
-    </article>
-    <article class="faq-card">
-      <p class="label">Dress code</p>
-      <h3>What's the dress code?</h3>
-      <p>
-        Our dress code is relaxed and fun — think casual party vibes! Sparkles are welcome at our disco!
-      </p>
-    </article>
+    {faqs.map((faq) => (
+      <article class="faq-card">
+        <p class="label">{faq.category}</p>
+        <h3>{faq.question}</h3>
+        <p>{faq.answer}</p>
+      </article>
+    ))}
   </div>
 </section>

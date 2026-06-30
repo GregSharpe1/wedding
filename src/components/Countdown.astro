@@ -1,0 +1,76 @@
+---
+const weddingIso = '2027-05-30T16:00:00+01:00';
+---
+
+<section class="section" id="countdown" data-countdown-section>
+  <div class="section-heading">
+    <p class="eyebrow">Nearly Time</p>
+    <h2>Countdown</h2>
+    <p class="countdown-note">Counting down to Sunday 30th May 2027 at 4:00 PM in Cardiff.</p>
+  </div>
+
+  <div class="countdown-grid" data-countdown data-target={weddingIso} aria-live="polite">
+    <article class="countdown-card">
+      <p class="countdown-value" data-unit="days">--</p>
+      <p class="label">Days</p>
+    </article>
+    <article class="countdown-card">
+      <p class="countdown-value" data-unit="hours">--</p>
+      <p class="label">Hours</p>
+    </article>
+    <article class="countdown-card">
+      <p class="countdown-value" data-unit="minutes">--</p>
+      <p class="label">Minutes</p>
+    </article>
+    <article class="countdown-card">
+      <p class="countdown-value" data-unit="seconds">--</p>
+      <p class="label">Seconds</p>
+    </article>
+  </div>
+</section>
+
+<script is:inline>
+  const countdown = document.querySelector('[data-countdown]');
+
+  if (countdown instanceof HTMLElement) {
+    const target = countdown.dataset.target ? new Date(countdown.dataset.target) : null;
+    const dayEl = countdown.querySelector('[data-unit="days"]');
+    const hourEl = countdown.querySelector('[data-unit="hours"]');
+    const minuteEl = countdown.querySelector('[data-unit="minutes"]');
+    const secondEl = countdown.querySelector('[data-unit="seconds"]');
+
+    if (
+      target instanceof Date &&
+      !Number.isNaN(target.getTime()) &&
+      dayEl instanceof HTMLElement &&
+      hourEl instanceof HTMLElement &&
+      minuteEl instanceof HTMLElement &&
+      secondEl instanceof HTMLElement
+    ) {
+      const pad = (value) => String(value).padStart(2, '0');
+      let intervalId = 0;
+
+      const render = () => {
+        const diff = target.getTime() - Date.now();
+        const clamped = Math.max(diff, 0);
+        const totalSeconds = Math.floor(clamped / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        dayEl.textContent = String(days);
+        hourEl.textContent = pad(hours);
+        minuteEl.textContent = pad(minutes);
+        secondEl.textContent = pad(seconds);
+
+        if (clamped === 0) {
+          clearInterval(intervalId);
+        }
+      };
+
+      render();
+      intervalId = window.setInterval(render, 1000);
+    }
+  }
+</script>

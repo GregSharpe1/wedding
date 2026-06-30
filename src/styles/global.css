@@ -308,7 +308,8 @@ h2,
 
 #location,
 #food,
-#faqs {
+#faqs,
+#countdown {
   padding-top: 6rem;
   padding-bottom: 6rem;
 }
@@ -317,8 +318,20 @@ h2,
   background: var(--muted);
 }
 
+#countdown {
+  background: var(--blush);
+}
+
 #faqs > .section-heading,
 #faqs > .faq-list {
+  max-width: 1152px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+#faqs > .section-heading {
   max-width: 768px;
   margin-right: auto;
   margin-left: auto;
@@ -326,7 +339,19 @@ h2,
   padding-left: 1.5rem;
 }
 
+#countdown > .section-heading,
+#countdown > .countdown-grid {
+  max-width: 1152px;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
 .faq-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
   margin-top: 4rem;
 }
 
@@ -346,6 +371,35 @@ h2,
   color: rgba(17, 17, 17, 0.75);
   font-size: 1.125rem;
   line-height: 1.625;
+}
+
+.countdown-note {
+  margin-top: 1rem;
+  color: rgba(17, 17, 17, 0.75);
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.countdown-card {
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+}
+
+.countdown-value {
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
 }
 
 .section-heading {
@@ -1010,7 +1064,9 @@ h4 {
   .venue-card,
   .info-grid,
   .hotel-grid,
-  .food-grid {
+  .food-grid,
+  .faq-list,
+  .countdown-grid {
     grid-template-columns: 1fr;
   }
 

@@ -1,6 +1,6 @@
 ---
 name: wedding-ui-changes
-description: Use when making UI, layout, styling, or content changes to the wedding Astro site in src/**/*.astro, src/styles/**/*.css, or public/**. Read the affected files first, keep changes minimal, and only build/deploy to staging when the user explicitly asks to deploy.
+description: Use when making UI, layout, styling, or content changes to the wedding Astro site in src/**/*.astro, src/styles/**/*.css, or public/**. Read the affected files first, keep changes minimal, and always build and deploy to staging after completing the change.
 ---
 
 # Wedding UI Changes
@@ -29,10 +29,10 @@ Use this skill for frontend work on the wedding site.
 
 ## Deployment Rule
 
-- Only deploy when the user explicitly asks to deploy.
-- Do not deploy for normal edit requests unless the user asks.
+- Always deploy to staging after completing a UI change with this skill.
+- Batch related UI edits into one deploy when possible.
 
-When the user explicitly asks to deploy:
+For every completed change:
 
 1. Run `npm run build` from the repo root.
 2. Only continue if the build succeeds.
@@ -46,12 +46,11 @@ Include:
 - Changed files
 - Brief UI summary
 - Build status when a build was run
-- Deploy to staging each time this skill is called
+- Deploy status and the staging URL for every run of this skill
 - Any manual checks worth doing for responsive layout, animation, typography, spacing, or music playback behavior
 
 ## Guardrails
 
-- Batch related UI edits into one deploy when possible.
 - If build or deploy fails, stop and report the blocker clearly.
 - Call out when a change has global impact, such as layout, shared typography, or site-wide spacing.
 - If a requested UI change also touches `public/_redirects`, `infra/**`, or deployment config, treat that as separate infrastructure work rather than part of this skill.
