@@ -8,7 +8,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "pages:dev": "npm run build && npx wrangler pages dev dist",
-    "import:invites": "node scripts/import-invites.mjs"
+    "import:invites": "node scripts/import-invites.mjs",
+    "export:song-requests": "node scripts/export-song-requests.mjs --pretty"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

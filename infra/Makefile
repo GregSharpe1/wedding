@@ -100,16 +100,16 @@ migrate-production:
 	@npx wrangler d1 migrations apply "$$(terraform -chdir="$(PRODUCTION_DIR)" output -raw d1_database_name)" --config "$(PRODUCTION_WRANGLER_CONFIG)" --remote
 
 update-guests-staging:
-	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_STAGING)" --database "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "$(STAGING_WRANGLER_CONFIG)" --remote
+	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_STAGING)" --database "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "wrangler.staging.toml" --remote
 
 update-guests-production:
-	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_PROD)" --database "$$(terraform -chdir="$(PRODUCTION_DIR)" output -raw d1_database_name)" --config "$(PRODUCTION_WRANGLER_CONFIG)" --remote
+	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_PROD)" --database "$$(terraform -chdir="$(PRODUCTION_DIR)" output -raw d1_database_name)" --config "wrangler.production.toml" --remote
 
 reset-guests-staging:
-	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_STAGING)" --database "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "$(STAGING_WRANGLER_CONFIG)" --remote --clear-existing
+	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_STAGING)" --database "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "wrangler.staging.toml" --remote --clear-existing
 
 reset-guests-production:
-	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_PROD)" --database "$$(terraform -chdir="$(PRODUCTION_DIR)" output -raw d1_database_name)" --config "$(PRODUCTION_WRANGLER_CONFIG)" --remote --clear-existing
+	@npm --prefix "$(ROOT_DIR)" run import:invites -- --input "$(INVITES_FILE_PROD)" --database "$$(terraform -chdir="$(PRODUCTION_DIR)" output -raw d1_database_name)" --config "wrangler.production.toml" --remote --clear-existing
 
 rsvp-kpi-staging:
 	@node "$(ROOT_DIR)/scripts/rsvp-kpi.mjs" --database "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "$(STAGING_WRANGLER_CONFIG)" --environment staging
