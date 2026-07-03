@@ -34,7 +34,7 @@ Use this skill for the wedding RSVP song-request sync workflow.
 ## Workflow
 
 1. Run `npm run export:song-requests` to export deduped production RSVP song requests as JSON.
-2. Read the JSON and use its `requests` array as the only source of truth for the sync.
+2. Read the JSON and use its `requests` array as the only source of truth for the sync, except for explicit ignore rules below.
 3. Find a playlist named `The Sharpes Wedding Requests 2027` in the current Spotify account.
 4. If it does not exist, create it as a private playlist.
 5. If possible, read the playlist's existing tracks first and avoid adding duplicates that are already present.
@@ -68,3 +68,4 @@ Always include:
 - Do not modify RSVP data in D1.
 - Do not add tracks for blank or whitespace-only requests.
 - Do not add multiple copies of the same RSVP request just because it appeared in multiple rows.
+- Ignore requests tied to production `invite_id = 12`. Do not add or re-add those requests to the playlist even if they appear in the production export.
