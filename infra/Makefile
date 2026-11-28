@@ -17,7 +17,7 @@ export TF_VAR_cloudflare_account_id = $(CLOUDFLARE_ACCOUNT_ID)
 export TF_VAR_cloudflare_zone_id = $(CLOUDFLARE_ZONE_ID)
 export TF_VAR_rsvp_invite_code = $(RSVP_INVITE_CODE)
 
-.PHONY: check-env init-staging init-production fmt validate-staging validate-production plan-staging plan-production apply-staging apply-production deploy deploy-staging deploy-production deploy-backups-staging deploy-backups-production migrate-staging migrate-production update-guests-staging update-guests-production reset-guests-staging reset-guests-production rsvp-kpi-staging rsvp-kpi-production clean
+.PHONY: check-env init-staging init-production fmt validate-staging validate-production plan-staging plan-production apply-staging apply-production deploy deploy-staging deploy-production deploy-backups-staging deploy-backups-production migrate-staging migrate-production update-guests-staging update-guests-production reset-guests-staging reset-guests-production rsvp-kpi-staging rsvp-kpi-production deploy-rsvp-report-production clean
 
 check-env:
 	@[[ -n "$(CLOUDFLARE_API_TOKEN)" ]] || { print -u2 "CLOUDFLARE_API_TOKEN is required"; exit 1; }
@@ -92,6 +92,10 @@ deploy-backups-production:
 	@[[ -n "$(CLOUDFLARE_API_TOKEN)" ]] || { print -u2 "CLOUDFLARE_API_TOKEN is required"; exit 1; }
 	@[[ -n "$(CLOUDFLARE_ACCOUNT_ID)" ]] || { print -u2 "CLOUDFLARE_ACCOUNT_ID is required"; exit 1; }
 	@(cd "$(ROOT_DIR)" && npx wrangler deploy --config "backups/wrangler.production.toml")
+
+deploy-rsvp-report-production:
+	@[[ -n "$$PRODUCTION_SLACK_WEBHOOK_URL" || -n "$$SLACK_WEBHOOK_URL" ]] || { echo "PRODUCTION_SLACK_WEBHOOK_URL is required" >&2; exit 1; }
+	@(cd "$(ROOT_DIR)" && node -e 'process.stdout.write(JSON.stringify({SLACK_WEBHOOK_URL: process.env.PRODUCTION_SLACK_WEBHOOK_URL || process.env.SLACK_WEBHOOK_URL}))' | npx wrangler deploy --config reports/wrangler.production.toml --secrets-file /dev/stdin)
 
 migrate-staging:
 	@npx wrangler d1 migrations apply "$$(terraform -chdir="$(STAGING_DIR)" output -raw d1_database_name)" --config "$(STAGING_WRANGLER_CONFIG)" --remote

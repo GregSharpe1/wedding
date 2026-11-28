@@ -132,6 +132,8 @@ The Makefile passes the matching config file for staging and production D1 comma
 
 `make rsvp-kpi-staging` and `make rsvp-kpi-production` print a concise RSVP performance summary with response rate, attendance rate, 7-day RSVP velocity, and pending households.
 
+The production weekly RSVP report posts aggregate response and attendance counts to the existing production Slack channel every Monday at 9 am UK time. After review, run `make deploy-rsvp-report-production` with the production Slack webhook environment variable loaded. The target deploys a separate Worker and configures its webhook as a Worker secret.
+
 ## Notes
 
 - Terraform state is local for now, separately under `infra/staging/` and `infra/production/`.
