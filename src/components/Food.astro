@@ -8,6 +8,7 @@
     <article class="food-card feature-card">
       <div class="food-icon" aria-hidden="true">pizza</div>
       <h3>Ffwrnes Pizza</h3>
+      <img class="vendor-photo" src="/images/ffwrnes-pizza.jpg" alt="Freshly baked Ffwrnes pizzas being sliced" width="850" height="480" loading="lazy" decoding="async" />
       <p>Wood-fired Neapolitan-style pizza fresh from the oven. A relaxed, delicious feast for the evening.</p>
       <a class="social-link" href="https://www.instagram.com/ffwrnes/" target="_blank" rel="noreferrer" aria-label="Ffwrnes Pizza on Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -24,5 +25,44 @@
       <h3>Placeholder</h3>
       <p>More details on food options coming soon. Please note any allergies or dietary needs in your RSVP.</p>
     </article>
+    <article class="food-card band-card">
+      <div class="food-icon">Live Band</div>
+      <h3>The Indianas</h3>
+      <img class="vendor-photo band-photo" src="/images/the-indianas.webp" alt="The Indianas performing live on stage" width="1920" height="1080" loading="lazy" decoding="async" />
+      <p>The Indianas will keep us dancing with live party favourites from five decades.</p>
+      <div class="band-links">
+        <a href="https://www.theindianas.co.uk/" target="_blank" rel="noreferrer">Website</a>
+        <a href="https://www.facebook.com/theindianas/" target="_blank" rel="noreferrer">Facebook</a>
+      </div>
+    </article>
   </div>
 </section>
+
+<style>
+  .vendor-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: 1.5rem;
+    object-fit: cover;
+    filter: grayscale(100%);
+  }
+
+  .band-photo {
+    aspect-ratio: 2.1;
+    max-width: 48rem;
+    align-self: center;
+  }
+
+  .band-card {
+    grid-column: 1 / -1;
+  }
+
+  .band-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+</style>
